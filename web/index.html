@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generador de CURP - MI y JC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <main class="card">
+    <h1>Generador de CURP</h1>
+    <p class="sub">
+      Estados permitidos:
+      <b>Michoacán (MI)</b> y <b>Jalisco (JC)</b>
+    </p>
+
+    <form id="curpForm" autocomplete="off">
+      <div class="grid">
+
+        <label>
+          Nombre(s)
+          <input type="text" name="nombres" placeholder="JUAN CARLOS" required />
+        </label>
+
+        <label>
+          Primer apellido
+          <input type="text" name="apellidoPaterno" placeholder="HERNANDEZ" required />
+        </label>
+
+        <label>
+          Segundo apellido
+          <input type="text" name="apellidoMaterno" placeholder="LOPEZ" required />
+        </label>
+
+        <label>
+          Fecha de nacimiento
+          <input type="date" name="fechaNacimiento" required />
+        </label>
+
+        <label>
+          Sexo
+          <select name="sexo" required>
+            <option value="">Selecciona…</option>
+            <option value="H">Hombre (H)</option>
+            <option value="M">Mujer (M)</option>
+          </select>
+        </label>
+
+        <label>
+          Entidad
+          <select name="estado" required>
+            <option value="">Selecciona…</option>
+            <option value="MI">Michoacán (MI)</option>
+            <option value="JC">Jalisco (JC)</option>
+          </select>
+        </label>
+
+      </div>
+
+      <button class="btn" type="submit">Generar CURP</button>
+    </form>
+
+    <section class="result" aria-live="polite">
+      <h2>Resultado</h2>
+      <div class="row">
+        <code id="curpOut">—</code>
+        <button class="btn secondary" id="copyBtn" type="button" disabled>
+          Copiar
+        </button>
+      </div>
+      <p id="msg" class="msg"></p>
+    </section>
+
+    <footer class="foot">
+      
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
